@@ -104,6 +104,14 @@ express-mvc-prisma/
   - `PATCH /api/v1/users/:id/assign-level` — Assign or unassign level to user (`ADMIN`)
   - `DELETE /api/v1/users/:id` — Delete user (`ADMIN`)
 
+## For Developers (Publishing to npm)
+
+```bash
+npm login
+npm version patch
+npm publish
+```
+
 ## License
 
 MIT © 2026 Afzal Alam
