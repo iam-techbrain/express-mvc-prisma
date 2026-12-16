@@ -2,6 +2,7 @@
   "name": "create-express-mvc-prisma",
   "version": "1.0.0",
   "description": "Reusable Express + TypeScript + Prisma boilerplate with Auth, Levels, and Users CRUD",
+  "license": "MIT",
   "main": "dist/server.js",
   "bin": {
     "create-express-mvc-prisma": "./bin/cli.js"
@@ -14,6 +15,7 @@
     "tests/",
     ".env.example",
     ".gitignore",
+    "LICENSE",
     "package.json",
     "tsconfig.json",
     "README.md"
