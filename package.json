@@ -2,6 +2,7 @@
   "name": "create-express-mvc-prisma",
   "version": "1.0.0",
   "description": "Reusable Express + TypeScript + Prisma boilerplate with Auth, Levels, and Users CRUD",
+  "author": "Afzal Alam",
   "license": "MIT",
   "main": "dist/server.js",
   "bin": {

@@ -52,3 +52,9 @@ npm run dev
   - `PUT/PATCH /api/v1/users/:id` — Update user (`ADMIN`)
   - `PATCH /api/v1/users/:id/assign-level` — Assign or unassign level to user (`ADMIN`)
   - `DELETE /api/v1/users/:id` — Delete user (`ADMIN`)
+
+## Author
+**Afzal Alam**
+
+## License
+MIT © [Afzal Alam](LICENSE)
