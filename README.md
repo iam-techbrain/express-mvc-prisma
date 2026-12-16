@@ -6,12 +6,18 @@ Reusable backend starter template (Laravel-style ready-to-use base) with **JWT A
 1. **`Level`** — Access levels / roles (`id`, `name`, `description`, `isActive`, `createdAt`, `updatedAt`)
 2. **`User`** — Accounts & login credentials (`id`, `name`, `email`, `passwordHash`, `levelId`, `isActive`, `createdAt`, `updatedAt`)
 
-## Quick Start
-```bash
-# Scaffold a new project (after publishing to npm, or via GitHub)
-npx create-express-mvc-prisma my-app
-cd my-app
+## Quick Start (npm CLI)
 
+Scaffold a new backend project using [`create-express-mvc-prisma`](https://www.npmjs.com/package/create-express-mvc-prisma) via `npx` or global `npm`:
+
+```bash
+# Recommended (no global install needed)
+npx create-express-mvc-prisma my-app
+# or install globally:
+npm install -g create-express-mvc-prisma
+create-express-mvc-prisma my-app
+
+cd my-app
 npm install
 npx prisma generate
 npx prisma db push
@@ -19,18 +25,63 @@ npm run prisma:seed
 npm run dev
 ```
 
+The CLI automatically copies the template, creates `.env` from `.env.example`, and updates `package.json` with your project name.
+
 ## Default Seeded Accounts (Password: `Password@123`)
 - **Admin**: `admin@example.com` (Level: `ADMIN`)
 - **Manager**: `manager@example.com` (Level: `MANAGER`)
 - **User**: `user@example.com` (Level: `USER`)
 
-## Project Structure (`src/`)
-- `src/models/` — Prisma models & database client (`LevelModel`, `UserModel`)
-- `src/services/` — Business logic & database queries
-- `src/controllers/` — HTTP request/response handlers
-- `src/routes/` — Express route definitions
-- `src/validators/` — Zod request validation schemas
-- `src/middlewares/` — JWT `authenticate`, `authorize(...levels)`, `validate`, `errorHandler`
+## Project Structure
+
+```text
+express-mvc-prisma/
+├── src/
+│   ├── app.ts                  # Express app, Helmet, CORS, rate-limit, /health, error handler
+│   ├── server.ts               # Server entrypoint
+│   ├── config/
+│   │   ├── env.ts              # Environment variables loader
+│   │   └── prisma.ts           # Prisma client instance
+│   ├── models/
+│   │   └── index.ts            # Prisma models & DB client exports (LevelModel, UserModel)
+│   ├── validators/             # Zod request validation schemas
+│   │   ├── level.schema.ts
+│   │   └── user.schema.ts
+│   ├── services/               # Business logic & database queries
+│   │   ├── auth.service.ts
+│   │   ├── level.service.ts
+│   │   └── user.service.ts
+│   ├── controllers/            # HTTP request/response handlers
+│   │   ├── auth.controller.ts
+│   │   ├── level.controller.ts
+│   │   └── user.controller.ts
+│   ├── routes/                 # Express route definitions (/api/v1/...)
+│   │   ├── auth.routes.ts
+│   │   ├── level.routes.ts
+│   │   └── user.routes.ts
+│   ├── middlewares/            # Auth (authenticate, authorize), validate, rateLimit, errorHandler
+│   │   ├── auth.ts
+│   │   ├── errorHandler.ts
+│   │   ├── rateLimit.ts
+│   │   └── validate.ts
+│   ├── types/
+│   │   └── constants.ts        # Shared constants & default levels
+│   └── utils/
+│       └── errors.ts           # Custom AppError classes
+├── prisma/
+│   ├── schema.prisma           # Prisma ORM schema (Level & User models)
+│   └── seed.ts                 # Default ADMIN, MANAGER, USER seed script
+├── bin/
+│   └── cli.js                  # npm CLI scaffolder (create-express-mvc-prisma)
+├── tests/
+│   └── api.test.ts             # Vitest + Supertest integration tests
+├── .env.example
+├── .gitignore
+├── package.json                # Dependencies, npm metadata & CLI bin
+├── tsconfig.json
+├── LICENSE                     # MIT © 2026 Afzal Alam
+└── README.md
+```
 
 ## API Endpoints (`/api/v1`)
 - `GET /health` — Health check
