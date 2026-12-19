@@ -11,21 +11,21 @@ Reusable backend starter template (Laravel-style ready-to-use base) with **JWT A
 Scaffold a new backend project using [`create-express-mvc-prisma`](https://www.npmjs.com/package/create-express-mvc-prisma) via `npx` or global `npm`:
 
 ```bash
-# Recommended (no global install needed)
+# Recommended (prompts for project directory & installs dependencies automatically)
+npx create-express-mvc-prisma
+# or pass a folder name directly:
 npx create-express-mvc-prisma my-app
-# or install globally:
-npm install -g create-express-mvc-prisma
-create-express-mvc-prisma my-app
+# or using npm create:
+npm create express-mvc-prisma my-app
 
 cd my-app
-npm install
 npx prisma generate
 npx prisma db push
 npm run prisma:seed
 npm run dev
 ```
 
-The CLI automatically copies the template, creates `.env` from `.env.example`, and updates `package.json` with your project name.
+The CLI automatically copies the template, creates `.env` from `.env.example`, updates `package.json` with your project name, and runs `npm install`.
 
 ## Default Seeded Accounts (Password: `Password@123`)
 - **Admin**: `admin@example.com` (Level: `ADMIN`)
