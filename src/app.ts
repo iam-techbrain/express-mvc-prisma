@@ -1,5 +1,5 @@
 import cors from 'cors';
-import express from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import swaggerUi from 'swagger-ui-express';
@@ -51,7 +51,7 @@ app.get('/api-docs.json', (_req, res) => {
 
 app.use(
   '/api-docs',
-  (_req, res, next) => {
+  (_req: Request, res: Response, next: NextFunction) => {
     res.removeHeader('Content-Security-Policy');
     next();
   },
