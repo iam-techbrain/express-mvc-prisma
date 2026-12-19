@@ -85,6 +85,7 @@ express-mvc-prisma/
 
 ## API Endpoints (`/api/v1`)
 - `GET /health` — Health check
+- `GET /api-docs` — Interactive Swagger UI documentation (`/api-docs.json` for OpenAPI JSON)
 - **Auth**
   - `POST /api/v1/auth/register` — Register user (auto-assigns `USER` level)
   - `POST /api/v1/auth/login` — Login with email & password

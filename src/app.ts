@@ -2,8 +2,10 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import swaggerUi from 'swagger-ui-express';
 import { env } from './config/env';
 import { prisma } from './config/prisma';
+import { swaggerSpec } from './config/swagger';
 import { errorHandler } from './middlewares/errorHandler';
 import { createRateLimiter } from './middlewares/rateLimit';
 import authRoutes from './routes/auth.routes';
@@ -42,6 +44,20 @@ app.get('/health', async (_req, res) => {
     });
   }
 });
+
+app.get('/api-docs.json', (_req, res) => {
+  res.json(swaggerSpec);
+});
+
+app.use(
+  '/api-docs',
+  (_req, res, next) => {
+    res.removeHeader('Content-Security-Policy');
+    next();
+  },
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec)
+);
 
 app.use('/api/v1', createRateLimiter());
 app.use('/api/v1/auth', authRoutes);
